@@ -1,4 +1,4 @@
-package com.example.actividad1crudconroom;
+package com.example.actividad1crudconroom.model;
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;

@@ -1,5 +1,6 @@
-package com.example.actividad1crudconroom;
+package com.example.actividad1crudconroom.view;
 
+import android.content.Context;
 import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,14 +11,27 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.actividad1crudconroom.R;
+import com.example.actividad1crudconroom.controller.TaskController;
+import com.example.actividad1crudconroom.model.Task;
+
 import java.util.List;
 
 public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.ViewHolder> {
 
     private List<Task> taskList;
+    TaskController controller;
+    Context context;
 
-    public TaskAdapter(List<Task> taskList) {
-        this.taskList = taskList;
+    public TaskAdapter(Context context, List<Task> lista, TaskController controller) {
+        this.context = context;
+        this.taskList = lista;
+        this.controller = controller;
+    }
+
+    public void updateList(List<Task> newList) {
+        this.taskList = newList;
+        notifyDataSetChanged();
     }
 
     @NonNull
@@ -38,9 +52,9 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.ViewHolder> {
         holder.cbCompleted.setChecked(task.isCompleted());
 
         holder.itemView.setOnClickListener(v -> {
-            Intent intent = new Intent(v.getContext(), EditTask.class);
-            intent.putExtra("taskId", task.getId());  // Enviar el ID de la tarea
-            v.getContext().startActivity(intent);
+            Intent intent = new Intent(context, EditTask.class);
+            intent.putExtra("taskId", task.getId());
+            context.startActivity(intent);
         });
     }
 

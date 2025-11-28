@@ -1,4 +1,4 @@
-package com.example.actividad1crudconroom;
+package com.example.actividad1crudconroom.view;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -6,8 +6,10 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Button;
 
+import com.example.actividad1crudconroom.R;
+import com.example.actividad1crudconroom.controller.TaskController;
+import com.example.actividad1crudconroom.model.Task;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.List;
@@ -16,7 +18,7 @@ public class MainActivity extends AppCompatActivity {
 
     RecyclerView rvTasks;
     TaskAdapter adapter;
-    AppDatabase db;
+    TaskController controller;
     FloatingActionButton btnAdd;
 
     @Override
@@ -29,10 +31,10 @@ public class MainActivity extends AppCompatActivity {
 
         btnAdd = findViewById(R.id.btnAdd);
 
-        db = AppDatabase.getInstance(this);
+        controller = new TaskController(this);
 
-        List<Task> lista = db.taskDao().getTasks();
-        adapter = new TaskAdapter(lista);
+        List<Task> lista = controller.getAllTasks();
+        adapter = new TaskAdapter(this, lista, controller);
         rvTasks.setAdapter(adapter);
 
         btnAdd.setOnClickListener(v -> {
@@ -45,8 +47,8 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
 
-        List<Task> nuevaLista = db.taskDao().getTasks();
-        adapter = new TaskAdapter(nuevaLista);
+        List<Task> nuevaLista = controller.getAllTasks();
+        adapter = new TaskAdapter(this, nuevaLista, controller);
         rvTasks.setAdapter(adapter);
     }
 }

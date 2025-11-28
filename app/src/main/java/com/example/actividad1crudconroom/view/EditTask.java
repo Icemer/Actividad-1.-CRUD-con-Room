@@ -1,4 +1,4 @@
-package com.example.actividad1crudconroom;
+package com.example.actividad1crudconroom.view;
 
 import android.os.Bundle;
 
@@ -9,16 +9,20 @@ import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import com.example.actividad1crudconroom.R;
+import com.example.actividad1crudconroom.controller.TaskController;
+import com.example.actividad1crudconroom.model.Task;
+
 
 public class EditTask extends AppCompatActivity {
 
     EditText etTitle, etDescription;
-    int taskId;
     CheckBox cbIsCompleted;
     Button btnSave, btnDelete;
 
-    AppDatabase db;
+    TaskController controller;
     Task task;
+    int taskId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,7 +35,7 @@ public class EditTask extends AppCompatActivity {
         btnSave = findViewById(R.id.btnSave);
         btnDelete = findViewById(R.id.btnDelete);
 
-        db = AppDatabase.getInstance(this);
+        controller = new TaskController(this);
 
         taskId = getIntent().getIntExtra("taskId", -1);
 
@@ -41,7 +45,7 @@ public class EditTask extends AppCompatActivity {
             return;
         }
 
-        task = db.taskDao().getById(taskId);
+        task = controller.getTaskById(taskId);
 
         etTitle.setText(task.getTaskTitle());
         etDescription.setText(task.getTaskDescription());
@@ -61,14 +65,14 @@ public class EditTask extends AppCompatActivity {
             task.setTaskDescription(description);
             task.setCompleted(completed);
 
-            db.taskDao().update(task);
+            controller.updateTask(task);
 
             Toast.makeText(this, "Guardado!", Toast.LENGTH_SHORT).show();
             finish();
         });
 
         btnDelete.setOnClickListener(v -> {
-            db.taskDao().delete(task);
+            controller.deleteTask(task);
             Toast.makeText(this, "Tarea eliminada", Toast.LENGTH_SHORT).show();
             finish();
         });

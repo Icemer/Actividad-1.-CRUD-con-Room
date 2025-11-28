@@ -13,7 +13,7 @@
         android:theme="@style/Theme.Actividad1CRUDConRoom">
 
         <activity
-            android:name=".MainActivity"
+            android:name=".view.MainActivity"
             android:exported="true">
 
             <intent-filter>
@@ -23,8 +23,8 @@
 
         </activity>
 
-        <activity android:name=".SaveTask" android:exported="true" />
-        <activity android:name=".EditTask" android:exported="true" />
+        <activity android:name=".view.SaveTask" android:exported="true" />
+        <activity android:name=".view.EditTask" android:exported="true" />
 
     </application>
 

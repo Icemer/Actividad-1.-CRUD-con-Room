@@ -1,4 +1,4 @@
-package com.example.actividad1crudconroom;
+package com.example.actividad1crudconroom.model;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;

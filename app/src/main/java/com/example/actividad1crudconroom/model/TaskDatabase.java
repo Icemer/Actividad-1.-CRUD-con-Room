@@ -1,21 +1,21 @@
-package com.example.actividad1crudconroom;
+package com.example.actividad1crudconroom.model;
 import android.content.Context;
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
 @Database(entities = {Task.class}, version = 2)
-public abstract class AppDatabase extends RoomDatabase {
+public abstract class TaskDatabase extends RoomDatabase {
 
-    private static AppDatabase instancia;
+    private static TaskDatabase instancia;
 
     public abstract TaskDao taskDao();
 
-    public static AppDatabase getInstance(Context ctx) {
+    public static TaskDatabase getInstance(Context ctx) {
         if (instancia == null) {
             instancia = Room.databaseBuilder(
                     ctx.getApplicationContext(),
-                    AppDatabase.class,
+                    TaskDatabase.class,
                     "bd_actividad1"
             )
             .allowMainThreadQueries().build();
